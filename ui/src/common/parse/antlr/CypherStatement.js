@@ -2134,6 +2134,10 @@ var CypherStatement = (function () {
 
         this.populateMatchGraph = function (graph, config) {
             //console.log('PropertyOrLabelsExpression populateMatchGraph');
+            // if(this.atom){
+			// 	this.atom.populateMatchGraph(graph, config);
+            //     var variable = this.atom.variable;
+			// }
             if (this.propertyLookups.length > 0 && this.atom && this.atom.isVariable()) {
                 this.atom.populateMatchGraph(graph, config);
                 var variable = this.atom.variable;
