@@ -1,7 +1,6 @@
 'use strict';
 
 var antlr4 = require('antlr4');
-var lodash = require('lodash');
 var chroma = require('chroma-js');
 
 function _interopDefaultLegacy (e) { return e && typeof e === 'object' && 'default' in e ? e : { 'default': e }; }
@@ -26787,9 +26786,8 @@ class CypherStatementBuilderListener extends CypherListener {
     };
     
     enterOC_PropertyKeyName = function(ctx) {
-        
+        //console.log('Property Key: ' + ctx.getChild(0).getText());
         var something = this.peek();
-        console.log(lodash.keys(something) + 'Property Key: ' + ctx.getChild(0).getText());
         this.currentPropertyKey = ctx.getChild(0).getText();
         if (something.addPropertyLookup) {
             something.addPropertyLookup(ctx.getChild(0).getText());
@@ -26900,9 +26898,7 @@ class CypherStatementBuilderListener extends CypherListener {
     };
     
     enterOC_FunctionName = function(ctx) {
-        
         //console.log(ctx.getChild(0).getText());
-        
     };
     
     exitOC_FunctionName = function(ctx) {
@@ -30470,8 +30466,8 @@ const validateCypherAgainstModel = (cypherStatement, selectedDataModel, dataMode
 
 console.log("Hello");
 
-var cypherStatement = "MATCH (n:Test) WHERE n.ktos = n.gogs RETURN date(n.test)";
+var cypherStatement = "MATCH (n:Test)-[:TEST]->(:Test1|Test2)-[:A]-(:b) WHERE n.test1 = 'asdasd' RETURN n.test";
 var dataModelCanvas = undefined;
-console.log(validateCypherAgainstModel());
+console.log(validateCypherAgainstModel(cypherStatement).diff.anyDifference());
 
 console.log(getDataModelFromCypherStatement(cypherStatement, dataModelCanvas).dataModel.toLLMModelText());
